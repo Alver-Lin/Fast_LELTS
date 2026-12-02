@@ -1,15 +1,22 @@
 # Fast IELTS
 
-终端里的雅思词汇学习小工具：词书用 Markdown 维护，转换成 JSON 后可搜索、背词、标记掌握度，并支持朗读与跟读（macOS）。
+终端里的雅思学习小工具：词汇（word）+ 阅读（read）。词书用 Markdown 维护，转换成 JSON 后可搜索、背词；阅读材料按剑雅册号 / part 存放，可在终端滚动阅读。
 
 ## 功能
 
-- **search**：跨词书模糊搜索单词
-- **learn**：按词书刷卡学习
-  - 展开查看音标 / 词性 / 释义 / 笔记
-  - 标记 `know` / `unknow`，按状态筛选
-  - `voice` 朗读，`read` 跟读
-  - 内置 `convert`：把未转换的 md 转成 json
+入口先选模式：
+
+- **word**：词汇
+  - **search**：跨词书模糊搜索单词
+  - **learn**：按词书刷卡学习
+    - 展开查看音标 / 词性 / 释义 / 笔记
+    - 标记 `know` / `unknow`，按状态筛选
+    - `voice` 朗读，`read` 跟读
+    - 内置 `convert`：把未转换的 md 转成 json
+- **read**：阅读
+  - 选择剑雅 `15`–`20`
+  - 再选 `part1` / `part2` / `part3`
+  - 打开对应 md 文章，↑/↓ 滚动，`q` 返回
 
 ## 环境
 
@@ -51,6 +58,21 @@ python3 words/md_to_json.py --all        # 全部转换
 
 转换只写 json，不会覆盖源 md；已有条目的 `note` / `status` 会保留。
 
+## 阅读材料
+
+路径约定：`reading/{册号}/part{n}.md`
+
+```
+reading/
+  15/part1.md
+  15/part2.md
+  15/part3.md
+  ...
+  20/part3.md
+```
+
+占位文件可直接替换为真实文章正文。程序只负责打开与滚动阅读，不含题目与对答案。
+
 ## Learn 快捷键
 
 | 按键 | 作用 |
@@ -65,12 +87,20 @@ python3 words/md_to_json.py --all        # 全部转换
 | s | 切换状态筛选 |
 | q | 退出 |
 
+## Read 快捷键
+
+| 按键 | 作用 |
+| ---- | ---- |
+| ↑ / ↓ | 滚动 |
+| q | 返回 |
+
 ## 目录结构
 
 ```
 fast_ielts/
-├── run.py                 # 入口
-├── lib/                   # 搜索 / 学习 / 词书逻辑
+├── run.py                 # 入口（word / read）
+├── lib/                   # 搜索 / 学习 / 阅读 / 词书逻辑
+├── reading/               # 剑雅阅读材料（15–20 / part1–3）
 ├── words/
 │   ├── word_notes_md/     # 词书源文件（md）
 │   ├── word_notes_json/   # 转换结果（json）
